@@ -97,4 +97,30 @@ describe("RhythmRulerLayout", () => {
             expect(stripe(1)).toEqual(["#bbb", "#aaa", "#bbb"]);
         });
     });
+
+    describe("_buildRulerTable", () => {
+        test("marks each ruler so its note values stay readable in dark themes", () => {
+            global.platformColor = { selectorBackground: "#aaa", selectorSelected: "#bbb" };
+            const body = document.createElement("div");
+            const widget = {
+                Rulers: [
+                    [[4, 4], []],
+                    [[2], []]
+                ],
+                _rulers: [],
+                activity: { beginnerMode: true },
+                __setNoteValueDisplay: jest.fn(),
+                _noteWidth: () => 10,
+                __addCellEventHandlers: jest.fn()
+            };
+
+            RhythmRulerLayout.prototype._buildRulerTable.call(widget, {
+                getWidgetBody: () => body
+            });
+
+            const rulers = body.querySelectorAll("table table");
+            expect(rulers).toHaveLength(2);
+            rulers.forEach(ruler => expect(ruler.classList.contains("mb-accent-label")).toBe(true));
+        });
+    });
 });

@@ -140,6 +140,13 @@ body.highcontrast #themedropdown.dropdown-content li > a:hover {
     color: var(--color-text-inverse);
 }
 
+/* Widget cells filled with a light theme color (labelColor, selectorBackground,
+   selectorSelected) would otherwise inherit the light widget text color. */
+.dark .mb-accent-label,
+.highcontrast .mb-accent-label {
+    color: var(--color-text-inverse);
+}
+
 .dark #printText {
     border-color: var(--color-text-primary);
 }

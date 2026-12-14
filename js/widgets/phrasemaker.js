@@ -1172,6 +1172,7 @@ class PhraseMaker {
         this._noteValueLabel.style.minWidth = this._noteValueLabel.style.width;
         this._noteValueLabel.style.maxWidth = this._noteValueLabel.style.width;
         this._noteValueLabel.style.backgroundColor = this.platformColor.labelColor;
+        this._noteValueLabel.classList.add("mb-accent-label");
 
         // Create tables to store individual note values.
         tempTable = document.createElement("table");
@@ -3161,6 +3162,7 @@ class PhraseMaker {
             labelCell.style.minWidth = labelCell.style.width;
             labelCell.style.maxWidth = labelCell.style.width;
             labelCell.style.backgroundColor = this.platformColor.labelColor;
+            labelCell.classList.add("mb-accent-label");
 
             labelCell = this._tupletValueLabel;
             labelCell.textContent = this._("tuplet value");
@@ -3170,6 +3172,7 @@ class PhraseMaker {
             labelCell.style.minWidth = labelCell.style.width;
             labelCell.style.maxWidth = labelCell.style.width;
             labelCell.style.backgroundColor = this.platformColor.labelColor;
+            labelCell.classList.add("mb-accent-label");
 
             // Fill in the columns in the tuplet note value row up to
             // where the tuplet begins.

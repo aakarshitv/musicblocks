@@ -89,6 +89,7 @@ describe("PitchDrumMatrixGrid", () => {
         const label = pdm._pdmTable.rows[1].cells[0];
         expect(label.dataset.noteArg).toBe("re");
         expect(label.dataset.octave).toBe("5");
+        expect(label.className).toBe("headcol mb-accent-label");
         expect(pdm._pdmCellTables.map(t => t.id)).toEqual(["pdmCellTable0", "pdmCellTable1"]);
     });
 

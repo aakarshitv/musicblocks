@@ -88,7 +88,7 @@ class PitchDrumMatrixGrid {
             labelCell.style.width = Math.floor(MATRIXSOLFEWIDTH * this._cellScale) + "px";
             labelCell.style.minWidth = 0;
             labelCell.style.maxWidth = 0;
-            labelCell.className = "headcol";
+            labelCell.className = "headcol mb-accent-label";
             labelCell.textContent = this.rowLabels[i];
             const sub = document.createElement("sub");
             sub.textContent = this.rowArgs[i].toString();

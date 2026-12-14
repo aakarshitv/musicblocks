@@ -449,6 +449,7 @@ describe("TemperamentUI module", () => {
             TemperamentUI.edit(mockTW);
             const menuItems = document.querySelectorAll(".editMenus");
             expect(menuItems.length).toBe(4);
+            menuItems.forEach(td => expect(td.classList.contains("mb-accent-label")).toBe(true));
 
             menuItems[1].onclick();
             expect(spyRatio).toHaveBeenCalled();

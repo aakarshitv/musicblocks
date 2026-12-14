@@ -639,6 +639,7 @@ describe("PhraseMaker Widget", () => {
     test("addTuplet pushes notes to _notesToPlay", () => {
         const createMockCell = () => ({
             style: {},
+            classList: { add: jest.fn() },
             innerHTML: "",
             setAttribute: jest.fn(),
             addEventListener: jest.fn(),
@@ -2024,6 +2025,7 @@ describe("PhraseMaker Widget", () => {
         expect(mockActivity.textMsg).toHaveBeenCalledTimes(1);
         expect(mockActivity.textMsg).toHaveBeenCalledWith("Click on the table to add notes.", 3000);
         expect(phraseMaker.isInitial).toBe(false);
+        expect(phraseMaker._noteValueLabel.classList.contains("mb-accent-label")).toBe(true);
 
         // init() itself doesn't clear row-building state between calls (the
         // real caller always builds a fresh matrix); reset just enough of it
@@ -2778,6 +2780,8 @@ describe("PhraseMaker Widget", () => {
             expect(phraseMaker._matrixHasTuplets).toBe(true);
             expect(phraseMaker._tupletNoteLabel.textContent).toBe("note value");
             expect(phraseMaker._tupletValueLabel.textContent).toBe("tuplet value");
+            expect(phraseMaker._tupletNoteLabel.classList.contains("mb-accent-label")).toBe(true);
+            expect(phraseMaker._tupletValueLabel.classList.contains("mb-accent-label")).toBe(true);
             expect(phraseMaker._notesToPlay.length).toBe(3);
             expect(phraseMaker._outputAsTuplet.length).toBe(3);
         });

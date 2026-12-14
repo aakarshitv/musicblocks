@@ -388,7 +388,7 @@ class RhythmRulerLayout {
             rulerCellTable.id = "rulerCellTable" + i;
             rulerCell.appendChild(rulerCellTable);
 
-            rulerCellTable.classList.add("mb-text-center");
+            rulerCellTable.classList.add("mb-text-center", "mb-accent-label");
             rulerCellTable.style.border = "0px";
             rulerCellTable.style.borderCollapse = "collapse";
             rulerCellTable.cellSpacing = "0px";

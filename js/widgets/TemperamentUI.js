@@ -641,7 +641,7 @@ const TemperamentUI = {
             td.textContent = editMenus[i];
             td.style.background = platformColor.selectorBackground;
             td.style.height = 30 + "px";
-            td.classList.add("mb-text-center");
+            td.classList.add("mb-text-center", "mb-accent-label");
             td.style.fontWeight = "bold";
             menuItems.push(td);
             editOctaveTr.appendChild(td);
